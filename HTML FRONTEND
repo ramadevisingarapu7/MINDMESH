@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeRefine - AI Code Review</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        textarea {
+            width: 80%;
+            height: 200px;
+            padding: 10px;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #output {
+            margin-top: 30px;
+            padding: 15px;
+            background: white;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CodeRefine - AI Code Review</h1>
+
+    <textarea id="codeInput" placeholder="Paste your code here..."></textarea>
+    <br>
+    <button onclick="reviewCode()">Review Code</button>
+
+    <div id="output"></div>
+
+    <script>
+        async function reviewCode() {
+            const code = document.getElementById("codeInput").value;
+
+            const response = await fetch("http://127.0.0.1:5000/review", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ code: code })
+            });
+
+            const data = await response.json();
+            document.getElementById("output").innerHTML = 
+                "<h3>AI Review Result:</h3><p>" + data.review + "</p>";
+        }
+    </script>
+
+</body>
+</html>
